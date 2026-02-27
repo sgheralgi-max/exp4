@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Webpage Example</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        #content {
+            margin-top: 30px;
+            font-size: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Content Example</h1>
+    <p>Click the button to update the content below:</p>
+
+    <button onclick="updateContent()">Click Me!</button>
+
+    <div id="content">This is the original content.</div>
+
+    <script>
+        // Array of messages to display
+        const messages = [
+            "Welcome to my dynamic webpage!",
+            "JavaScript makes webpages interactive.",
+            "You just clicked the button!",
+            "Content updated successfully!",
+            "Have a great day!"
+        ];
+
+        let index = 0;
+
+        function updateContent() {
+            // Update the div content
+            document.getElementById("content").innerText = messages[index];
+
+            // Move to next message, loop back to start
+            index = (index + 1) % messages.length;
+        }
+    </script>
+
+</body>
+</html>
